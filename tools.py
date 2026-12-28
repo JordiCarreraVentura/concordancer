@@ -70,11 +70,7 @@ def to_int(value, flag):
 def wrap_word(string):
     if not string:
         return string
-    if string[0] != '^':
-        string = '^%s' % string
-    if string[-1] != '$':
-        string = '%s$' % string
-    return string
+    return '^(?:%s)$' % string
 
 
 def compile(arguments):
